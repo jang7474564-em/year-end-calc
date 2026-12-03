@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="google-site-verification" content="KLVN7kF7IkdKSj1E42SIm7lmrxqRhvLwQseO1bkrnQ" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5053594469287250" crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 카드 소득공제 계산기 | 신용·체크카드 황금비율 및 절세액 계산</title>
+  <link rel="canonical" href="https://easyfincalc24.com/year-end-calc/" />
+  <meta name="description" content="총급여 25% 최저사용금액부터 신용카드(15%), 체크카드·현금영수증(30%), 전통시장·대중교통(40%) 소득공제 한도와 예상 절세 환급액을 1초 만에 계산해 보세요." />
+  <meta name="keywords" content="연말정산 카드 계산기, 신용카드 체크카드 황금비율, 연말정산 소득공제 한도, 총급여 25% 계산기, 2026 연말정산 미리보기" />
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #059669;
+      --accent-bg: #ecfdf5;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .top-nav {
+      background: #0f172a;
+      padding: 10px 16px;
+      border-bottom: 1px solid #1e293b;
+      font-size: 13px;
+    }
+    .top-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .top-nav a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .top-nav a:hover, .top-nav a.home { color: #38bdf8; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    header p { font-size: 14px; color: #cbd5e1; max-width: 640px; margin: 0 auto; }
+    .container {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; }
+      header h1 { font-size: 22px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #1e293b;
+    }
+    .form-group label span.rate {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 1px 8px;
+      border-radius: 6px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap input {
+      width: 100%;
+      padding: 11px 44px 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: right;
+      color: var(--text);
+    }
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    .input-wrap .unit {
+      position: absolute;
+      right: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-row button {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+    }
+    .preset-row button:hover { background: #e2e8f0; color: #0f172a; }
+    .result-hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .result-hero .lbl { font-size: 13px; font-weight: 700; color: #1e40af; }
+    .result-hero .val { font-size: 30px; font-weight: 900; color: #1d4ed8; margin: 4px 0; }
+    .result-hero .sub { font-size: 13px; color: #334155; font-weight: 600; }
+    .tip-box {
+      background: var(--accent-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #065f46;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .tip-box.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .breakdown { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .breakdown td { padding: 9px 4px; border-bottom: 1px solid #f1f5f9; }
+    .breakdown td:last-child { text-align: right; font-weight: 700; }
+    .breakdown tr.total td {
+      border-top: 2px solid #cbd5e1;
+      border-bottom: none;
+      padding-top: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="top-nav-inner">
+      <a class="home" href="https://easyfincalc24.com/">← SMART FIN-CALC 전체 계산기</a>
+      <div class="nav-links">
+        <a href="https://easyfincalc24.com/salary-calc/">연봉·퇴직금</a>
+        <a href="https://easyfincalc24.com/us-tax-calc/">해외주식 양도세</a>
+        <a href="https://easyfincalc24.com/dividend-calc/">배당 ETF</a>
+        <a href="https://easyfincalc24.com/housing-calc/">전월세·주담대</a>
+        <a href="https://easyfincalc24.com/biz-tax-calc/">프리랜서·부가세</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="badge">2026 연말정산 소득공제 시뮬레이터</div>
+    <h1>신용·체크카드 소득공제 및 절세 계산기</h1>
+    <p>총급여 25% 최저사용금액 초과분부터 카드별 공제율과 기본·추가 한도를 자동 반영해 예상 소득공제액과 세금 환급 효과를 계산합니다.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1. 연간 총급여 및 결제수단별 사용액 입력</h2>
+
+      <div class="form-group">
+        <label><span>연간 총급여액 (세전 근로소득)</span><span class="rate">문턱 25% 기준</span></label>
+        <div class="input-wrap">
+          <input type="text" id="salary" value="5,000" oninput="formatAndCalc(this)" />
+          <span class="unit">만원</span>
+        </div>
+        <div class="preset-row">
+          <button type="button" onclick="setVal('salary', 3500)">3,500만</button>
+          <button type="button" onclick="setVal('salary', 5000)">5,000만</button>
+          <button type="button" onclick="setVal('salary', 7000)">7,000만</button>
+          <button type="button" onclick="setVal('salary', 9000)">9,000만</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label><span>신용카드 연간 사용액</span><span class="rate">공제율 15%</span></label>
+        <div class="input-wrap">
+          <input type="text" id="credit" value="1,500" oninput="formatAndCalc(this)" />
+          <span class="unit">만원</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label><span>체크카드 · 현금영수증 사용액</span><span class="rate">공제율 30%</span></label>
+        <div class="input-wrap">
+          <input type="text" id="debit" value="600" oninput="formatAndCalc(this)" />
+          <span class="unit">만원</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label><span>전통시장 · 대중교통 사용액</span><span class="rate">공제율 40%</span></label>
+        <div class="input-wrap">
+          <input type="text" id="market" value="200" oninput="formatAndCalc(this)" />
+          <span class="unit">만원</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0;">
+        <label><span>도서 · 공연 · 미술관 · 영화관람료</span><span class="rate">공제율 30% (7천만 이하)</span></label>
+        <div class="input-wrap">
+          <input type="text" id="culture" value="50" oninput="formatAndCalc(this)" />
+          <span class="unit">만원</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 연말정산 소득공제 및 절세 분석 결과</h2>
+
+      <div class="result-hero">
+        <div class="lbl">최종 카드 등 소득공제 인정 금액</div>
+        <div class="val" id="totalDeduction">312.5 만원</div>
+        <div class="sub" id="taxSaved">예상 세금 절감(환급) 효과: 약 51.6 만원 (지방소득세 포함)</div>
+      </div>
+
+      <div class="tip-box" id="strategyTip"></div>
+
+      <table class="breakdown">
+        <tr>
+          <td>최저사용금액 기준 (총급여의 25%)</td>
+          <td id="thresholdVal">1,250 만원</td>
+        </tr>
+        <tr>
+          <td>총 카드·현금 사용액 합계</td>
+          <td id="totalSpendVal">2,350 만원</td>
+        </tr>
+        <tr>
+          <td>신용카드 공제액 (15%)</td>
+          <td id="creditDedVal">37.5 만원</td>
+        </tr>
+        <tr>
+          <td>체크카드·현금영수증 공제액 (30%)</td>
+          <td id="debitDedVal">180.0 만원</td>
+        </tr>
+        <tr>
+          <td>기본 공제한도 적용 후 (한도 <span id="baseLimitText">300</span>만원)</td>
+          <td id="baseAppliedVal">217.5 만원</td>
+        </tr>
+        <tr>
+          <td>전통시장·대중교통·문화비 추가공제</td>
+          <td id="extraAppliedVal">95.0 만원</td>
+        </tr>
+        <tr class="total">
+          <td>최종 소득공제 합계</td>
+          <td id="finalTotalVal">312.5 만원</td>
+        </tr>
+      </table>
+    </section>
+  </main>
+
+  <section style="max-width:960px; margin:12px auto 48px; padding:28px 24px; background:#ffffff; border:1px solid #e2e8f0; border-radius:14px; color:#1e293b; line-height:1.75;">
+    <h2 style="font-size:20px; font-weight:800; color:#0f172a; margin-bottom:14px;">연말정산 신용카드·체크카드 황금비율 핵심 가이드</h2>
+    <p style="font-size:15px; color:#334155; margin-bottom:18px;">연말정산 카드 소득공제는 <strong>총급여액의 25%를 초과하여 사용한 금액</strong>부터 공제 혜택이 시작됩니다. 국세청은 납세자에게 유리하도록 공제율이 가장 낮은 신용카드(15%) 사용분부터 최저사용금액(25%)에 먼저 차감해 줍니다.</p>
+    <h3 style="font-size:16px; font-weight:700; color:#0f172a; margin:16px 0 6px;">Q1. 신용카드와 체크카드는 어떤 비율로 쓰는 것이 유리한가요?</h3>
+    <p style="font-size:14px; color:#475569; margin-bottom:14px;">총급여의 25%까지는 포인트·할인 혜택이 큰 <strong>신용카드</strong>를 사용하고, 25%를 초과하는 지점부터는 공제율이 2배 높은 <strong>체크카드나 현금영수증(30%)</strong>으로 결제하는 것이 연말정산 환급액을 극대화하는 표준 전략입니다.</p>
+    <h3 style="font-size:16px; font-weight:700; color:#0f172a; margin:16px 0 6px;">Q2. 기본한도를 다 채웠다면 더 이상 공제받을 수 없나요?</h3>
+    <p style="font-size:14px; color:#475569; margin-bottom:18px;">총급여 7,000만 원 이하 근로자의 기본 공제한도는 300만 원(7,000만 원 초과 시 250만 원)이지만, <strong>전통시장(40%)·대중교통(40%)·도서공연영화비(30%)</strong> 사용분은 기본한도와 별도로 최대 300만 원(7,000만 원 초과 시 200만 원)까지 추가 공제가 가능합니다.</p>
+    <div style="padding-top:14px; border-top:1px solid #e2e8f0; font-size:13px; color:#64748b;">
+      함께 쓰면 좋은 계산기: <a href="https://easyfincalc24.com/salary-calc/" style="color:#2563eb; text-decoration:none; font-weight:600;">2026 연봉 실수령액 계산기</a> · <a href="https://easyfincalc24.com/us-tax-calc/" style="color:#2563eb; text-decoration:none; font-weight:600;">해외주식 양도소득세 계산기</a>
+    </div>
+  </section>
+
+  <script>
+    function parseNum(id) {
+      const raw = document.getElementById(id).value.replace(/[^0-9]/g, '');
+      return raw ? parseInt(raw, 10) : 0;
+    }
+    function formatNum(num) {
+      return num.toLocaleString('ko-KR');
+    }
+    function formatAndCalc(el) {
+      const clean = el.value.replace(/[^0-9]/g, '');
+      el.value = clean ? parseInt(clean, 10).toLocaleString('ko-KR') : '';
+      calculate();
+    }
+    function setVal(id, val) {
+      document.getElementById(id).value = val.toLocaleString('ko-KR');
+      calculate();
+    }
+    function getMarginalRate(salaryMan) {
+      if (salaryMan <= 3000) return 0.066;
+      if (salaryMan <= 6800) return 0.165;
+      if (salaryMan <= 11000) return 0.264;
+      if (salaryMan <= 18000) return 0.385;
+      return 0.418;
+    }
+    function calculate() {
+      const salary = parseNum('salary');
+      const credit = parseNum('credit');
+      const debit = parseNum('debit');
+      const market = parseNum('market');
+      const culture = salary <= 7000 ? parseNum('culture') : 0;
+      const rawCulture = parseNum('culture');
+
+      const threshold = salary * 0.25;
+      const totalSpend = credit + debit + market + rawCulture;
+
+      let remThreshold = threshold;
+
+      const creditUsedForThresh = Math.min(credit, remThreshold);
+      const creditElig = credit - creditUsedForThresh;
+      remThreshold -= creditUsedForThresh;
+
+      const debitUsedForThresh = Math.min(debit, remThreshold);
+      const debitElig = debit - debitUsedForThresh;
+      remThreshold -= debitUsedForThresh;
+
+      const cultureUsedForThresh = Math.min(culture, remThreshold);
+      const cultureElig = culture - cultureUsedForThresh;
+      remThreshold -= cultureUsedForThresh;
+
+      const marketUsedForThresh = Math.min(market, remThreshold);
+      const marketElig = market - marketUsedForThresh;
+
+      const creditDed = creditElig * 0.15;
+      const debitDed = debitElig * 0.30;
+      const cultureDed = cultureElig * 0.30;
+      const marketDed = marketElig * 0.40;
+
+      const baseLimit = salary <= 7000 ? 300 : 250;
+      const extraLimit = salary <= 7000 ? 300 : 200;
+
+      const baseRaw = creditDed + debitDed;
+      const baseApplied = Math.min(baseRaw, baseLimit);
+
+      const extraRaw = marketDed + cultureDed;
+      const extraApplied = Math.min(extraRaw, extraLimit);
+
+      const totalDed = baseApplied + extraApplied;
+      const rate = getMarginalRate(salary);
+      const savedTax = totalDed * rate;
+
+      document.getElementById('thresholdVal').textContent = formatNum(Math.round(threshold)) + ' 만원';
+      document.getElementById('totalSpendVal').textContent = formatNum(totalSpend) + ' 만원';
+      document.getElementById('creditDedVal').textContent = creditDed.toFixed(1) + ' 만원';
+      document.getElementById('debitDedVal').textContent = debitDed.toFixed(1) + ' 만원';
+      document.getElementById('baseLimitText').textContent = baseLimit;
+      document.getElementById('baseAppliedVal').textContent = baseApplied.toFixed(1) + ' 만원';
+      document.getElementById('extraAppliedVal').textContent = extraApplied.toFixed(1) + ' 만원';
+      document.getElementById('totalDeduction').textContent = totalDed.toFixed(1) + ' 만원';
+      document.getElementById('finalTotalVal').textContent = totalDed.toFixed(1) + ' 만원';
+      document.getElementById('taxSaved').textContent =
+        '예상 세금 절감(환급) 효과: 약 ' + savedTax.toFixed(1) + ' 만원 (적용 세율 ' + (rate * 100).toFixed(1) + '%)';
+
+      const tipEl = document.getElementById('strategyTip');
+      if (totalSpend < threshold) {
+        const gap = Math.ceil(threshold - totalSpend);
+        tipEl.className = 'tip-box warn';
+        tipEl.textContent = '최저사용금액(25%)까지 ' + formatNum(gap) + '만 원이 부족합니다. 문턱을 넘기기 전까지는 혜택이 좋은 신용카드를 먼저 사용하셔도 공제 불이익이 없습니다.';
+      } else if (baseRaw < baseLimit) {
+        tipEl.className = 'tip-box';
+        tipEl.textContent = '최저사용금액(25%)을 이미 넘겼습니다! 연말까지 추가 지출은 공제율이 2배 높은 체크카드·현금영수증(30%) 또는 전통시장·대중교통(40%)으로 결제하세요.';
+      } else {
+        tipEl.className = 'tip-box';
+        tipEl.textContent = '기본 공제한도(' + baseLimit + '만 원)를 모두 채웠습니다! 추가 절세를 원하시면 별도 한도가 적용되는 전통시장·대중교통(40%) 결제를 활용하세요.';
+      }
+    }
+    calculate();
+  </script>
+</body>
+</html>
